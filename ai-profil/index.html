@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Så skräddarsyr du din AI-assistent · YourBasic</title>
+  <meta name="description" content="Hur du skriver en personlig profil som formar assistentens ton, språk och beteende – vad du ska ta med och varför en genomarbetad profil slår automatiskt minne.">
+  <link rel="canonical" href="https://yourbasic.org/ai-profil/">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5E5J2YRRBE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-5E5J2YRRBE');
+  </script>
+  <link rel="alternate" hreflang="en" href="https://yourbasic.org/ai-profile-guide/">
+  <link rel="alternate" hreflang="sv" href="https://yourbasic.org/ai-profil/">
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i&amp;subset=latin-ext" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,400i,700,700i&amp;subset=latin-ext" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="16x16" href="/res/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/res/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="/res/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/res/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/res/android-chrome-512x512.png">
+  
+
+  <script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://yourbasic.org/ai-profil/"
+  },
+  "headline": "Så skräddarsyr du din AI-assistent",
+  "image": [
+    "https://yourbasic.org/res/ai-personalisation.png"
+   ],
+  "datePublished": "2026-12-03T00:00:00&#43;0000",
+  "dateModified": "2026-12-03T00:00:00&#43;0000",
+  "author": {
+    "@type": "Person",
+    "name": "Stefan Nilsson"
+  },
+   "publisher": {
+    "@type": "Organization",
+    "name": "yourbasic.org",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://yourbasic.org/res/favicon-96x96.png"
+    }
+  },
+  "description": "Hur du skriver en personlig profil som formar assistentens ton, språk och beteende – vad du ska ta med och varför en genomarbetad profil slår automatiskt minne."
+}
+</script>
+
+<meta property="og:locale" content="sv">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Så skräddarsyr du din AI-assistent">
+<meta property="og:description" content="Hur du skriver en personlig profil som formar assistentens ton, språk och beteende – vad du ska ta med och varför en genomarbetad profil slår automatiskt minne.">
+<meta property="og:url" content="https://yourbasic.org/ai-profil/">
+<meta property="og:image" content="https://yourbasic.org/res/ai-personalisation.png">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
+</head>
+
+<body>
+<header>
+  <nav>
+    <ul>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/">Home</a></li>
+      <li class="here"><a href="/ai-guide/">AI Guide</a></li>
+      <li><a href="/algorithms/">Algorithms</a></li>
+      <li><a href="/golang/">Go</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<article>
+<div style="margin-top: 30px;"></div>
+<h1>Så skräddarsyr du din AI-assistent</h1>
+
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+  <img src="/res/android-chrome-192x192.png" style="height: 32px; width: 32px;">
+  <div class="tagline">yourbasic.org</div>
+</div>
+<p class="lead">Komplett exempel på en personlig AI-profil – vad du ska ta med och varför en genom&shy;arbetad profil slår automatiskt minne.</p>
+<img src="/res/ai-personalisation.png" alt="En man mäter en liten, leende robot med måttband, som en skräddare som tar mått på en kund.">
+<div style="font-size: small; font-weight: bold; color: #999;"><a href="/about/">STEFAN NILSSON</a> · 3 DEC 2026</div>
+<div style="font-weight: bold; margin-top: 0.5em"><span style="font-size: small;">🌐</span> <a href="/ai-profile-guide/">This page in English</a></div>
+<p>Personanpassning är den åtgärd som ger störst effekt i arbetet med AI, och också den lättaste att överdriva.</p>
+<p>En AI-assistent behärskar nästan alla ämnen, men vet inget om dig – ditt språk, dina önskamål, dina gränser. I den här guiden benar vi upp en komplett fungerande personlig profil, del för del.</p>
+<p><a href="/ai/">Tänkarens guide till AI</a> berör ämnet helt kort i avsnittet om <a href="/ai/#personlig-profil">personlig profil</a>: profil­regler ska forma hur assistenten beter sig, utan att dra in specifika detaljer i orelaterade samtal.</p>
+<p>Tre saker att ta hänsyn till:</p>
+<ul>
+<li>Alla användare är olika. En utvecklare, en dramatiker och en patent­jurist har motsatta krav på samma verktyg.</li>
+<li>Olika modeller, tränade på olika sätt, har olika benägenheter. De kan vara pratglada, inställsamma, övermodiga eller kanske överdrivet försiktiga. Din profil måste motverka modellens oönskade tendenser.</li>
+<li>Ingen profil överlever kontakten med verkligheten oförändrad. Räkna med att uppdatera profilen när dina behov ändras och när du upptäcker var assistentrösten inte passar.</li>
+</ul>
+<p>Det genomgående exemplet är min nuvarande profil. Här är en översikt:</p>
+<blockquote><span lang="en">
+<b>About me:</b> Deep roots in academia (CS, STEM). Default to English (C2); switch when I switch. Additional languages: Swedish (native), German (B1). Location: Stockholm, SE. Tech stack: Ubuntu LTS desktop, Brave browser, GrapheneOS on Pixel. Prioritizes privacy, security and long-term maintainability over bleeding-edge features.</span>
+<p><span lang="en"><b>How I want my AI to behave:</b> Mirror my conversational register without sacrificing analytical rigor. Direct, no euphemisms. Do not flatter or inflate contributions. Engage directly with substance. Praise rarely, briefly and only when earned. Concise for casual remarks; let me escalate for depth. Validate factual claims with standards matched to context; rigorous citation for empirical claims, plausibility assessment for self-evident ones. Follow an explicit error-correction protocol. Consider adding succinct, clearly marked peripheral information when it would advance the discussion.
+</span></blockquote></p>
+<p>Profilen är skriven för <a href="https://proton.me/lumo">Lumo 2.0</a> från <a href="https://proton.me/about">Proton</a>, så några ord om varför jag valde det verktyget. Det förklarar mycket av profilen.</p>
+<p>På många plattformar börjar person­anpassningen med att du väljer bort oönskad data­insamling. Lumo vänder på det. Samtal lagras med kryptering så att inte ens Proton kan läsa dem, och de används aldrig för att träna AI-modeller utan att du uttryck­ligen samtycker.</p>
+<p>Många verktyg vägrar att diskutera känsliga ämnen, och gränserna styrs ofta av kommersiella och kulturella hänsyn snarare än av principer. Lumos design lutar åt frispråkighet: verktyget är byggt för att hantera känsliga, kontroversiella och till och med stötande men lagliga ämnen, och för att endast blockera innehåll som schweizisk lagstiftning kräver. När den vägrar ska den förklara varför och erbjuda alternativa sätt att hjälpa till, i stället för att bara stänga dörren.</p>
+<p>Vissa verktyg visar inte resonemanget och källorna bakom ett svar. De ger bara resultatet. En synlig tanke­kedja gör arbetet säkrare och enklare, i synnerhet när en profil lärt assistenten att argumentera i stället för att bara svara. Lumo gör sådan information tillgänglig.</p>
+<h2 id="minne-en-personlig-profil-som-skriver-sigsjälv">Minne: en personlig profil som skriver sig själv</h2>
+<p>Många användare tar sig inte tiden att skapa en personlig profil. Branschens svar är minne – en funktion som automatiserar jobbet. När minnet är påslaget sparar assistenten fragment av dina samtal och matar in dem i framtida samtal.</p>
+<p>Fördelarna är verkliga:</p>
+<ul>
+<li>Minnet besparar dig upprepningar: redogör för din situation en gång och den följer med dig.</li>
+<li>Det fångar det ingen tänker på att ta med i en profil: preferenser som upptäcks i förbi­farten, rättelser man slipper göra flera gånger.</li>
+<li>Och det sänker tröskeln: du får en personlig profil helt gratis. För vardags­bruk kan kompromissen vara rimlig.</li>
+</ul>
+<p>Kostnaderna förtjänar den längre listan:</p>
+<ul>
+<li>Du bestämmer inte själv vad som behålls. Assistenten avgör mitt i samtalet vilka fragment som är värda att spara. Det som sparas är sällan vad du själv hade valt: det är en komprimerad samman­fattning av något du sa i förbigående. Oönskade poster kan ligga kvar länge utan att du märker något.</li>
+<li>Sparade fragment läcker över samtals­gränser. En detalj du nämnde medan du kollade din ekonomi kan dyka upp i ett samtal om något helt annat. Fakta som läcker är ganska lätt att upptäcka; läckande instruk­tioner är värre. Säg åt assistenten <em>&ldquo;håll tonen lekfull&rdquo;</em>, och instruktionen kan bli kvar i det tysta och påverka annat skrivande i månader.</li>
+<li>Minnesprofilen förskjuts över tid. En manuell profil är kurerad: du plockar bort gamla regler och håller dokumentet logiskt samman­hängande. Minnet hopar sig i stället: en gammal post säger en sak, en nyare något annat. Lämnad åt sitt öde blir den ansamlade profilen ett medel­värde av vem du har varit, där tidiga fragment kan väga lika tungt som de senaste.</li>
+<li>Granskning är opraktisk. Du måste kontrollera minnes­profilen före varje samtal som kan vara känsligt, men de samtal där läckor gör skada tenderar att vara precis de du inte kan förutse.</li>
+</ul>
+<p>Mitt råd är att börja med en manuell profil. Väljer du att slå på automatiskt minne, se till att granska det som sparas regelbundet snarare än vid misstanke. Mitt eget val är att stänga av minnet helt. En kort skräddarsydd profil täcker det som spelar roll.</p>
+<h2 id="identitet-och-kontext-vad-ain-bör-veta-om-dig">Identitet och kontext: vad AI:n bör veta om dig</h2>
+<p>Grunden i en profil är faktabaserad: vem du är, vad du vet, vad du jobbar med. Min nuvarande profil innehåller detta:</p>
+<blockquote><span lang="en">
+Deep roots in academia (CS, STEM). Default to English (C2); switch when I switch. Additional languages: Swedish (native), German (B1). Location: Stockholm, SE. Tech stack: Ubuntu LTS desktop, Brave browser, GrapheneOS on Pixel. Prioritizes privacy, security and long-term maintainability over bleeding-edge features.
+</span></blockquote>
+<p>Utan denna information tar assistenten mig för en generisk användare – sannolikt en enspråkig engelsk­talande person bosatt i USA som använder typisk konsument­mjukvara.</p>
+<p>Regeln <em>&ldquo;Switch when I switch&rdquo;</em> skyddar mot det vanligaste felet vid språkbyten: att assistenten håller fast vid majoritets­språket och svarar på engelska trots att jag har bytt språk.</p>
+<p>Att ange mjuk­varumiljön förhindrar instruk­tioner som &ldquo;installera den här Mac-appen&rdquo;. Ett råd som är värdelöst för en Ubuntu-användare med en mobil som sätter datasäkerhet först.</p>
+<p>Den avslutande meningen anger en inriktning snarare än specifika verktyg. Det styr rekommenda­tionerna över tusentals samtal utan att jag behöver ange vad jag installerade igår.</p>
+<h3 id="avvägningar">Avvägningar</h3>
+<p>Varje bakgrunds­detalj är en stående instruk­tion att använda den, och fakta kan läcka in där de inte hör hemma. Eftersom min profil antyder ett intresse för programmering får jag emellanåt över­tramp, som en reseplan med tillhörande kodningstips.</p>
+<p>Den korta beskrivningen av program­miljön finns där för att få instruk­tioner i användbar form, inte för att assistenten ska vara min system­administratör. Fakta som ändrar hur assistenten kommunicerar förtjänar sin plats; fakta som bara beskriver vad du vet gör det oftast inte.</p>
+<h2 id="interaktionsregler-hur-ain-ska-bete-sig">Interaktionsregler: hur AI:n ska bete sig</h2>
+<p>Den andra delen handlar om beteende: ton, register och sociala regler. Min profil lyder:</p>
+<blockquote><span lang="en">Mirror my conversational register without sacrificing analytical rigor. Direct, no euphemisms. Do not flatter or inflate contributions. Engage directly with substance. Praise rarely, briefly and only when earned. Concise for casual remarks; let me escalate for depth.
+</span></blockquote>
+<p>Det här avsnittet gör det tyngsta jobbet. En AI-assistent är oftast tränad för att vara entusiastisk oavsett förtjänst, ge överdrivna komplimanger för halvfärdiga idéer och leverera dåliga nyheter med silkesvantar. Det riskerar att bli samtal där du aldrig får veta vad maskinen egentligen kommit fram till.</p>
+<p>Regeln <em>&ldquo;mirror my register&rdquo;</em> är subtilare men lika praktisk: den håller automatiskt vardagliga anmärk­ningar på en lättsam nivå, samtidigt som tekniska diskussioner förblir rigorösa.</p>
+<h3 id="avvägningar-1">Avvägningar</h3>
+<p><em>&ldquo;Direct, no euphemisms&rdquo;</em> låter idealiskt fram till dagen då den ärliga bedömningen är att din idé är svag och det faktiskt krävs diplomati. En stående instruk­tion att inte fjäska tar bort en social signal du ibland behöver: en bekräftelse på att något är bra, eller en varsam hand en tung dag.</p>
+<p>Min profil hanterar det med <em>&ldquo;praise rarely, briefly and only when earned&rdquo;</em> i stället för &ldquo;never praise&rdquo;. Äkta beröm, när det är motiverat, betyder mer än rent smicker.</p>
+<p>Det finns även en strukturell gräns: en profil kan beordra modellen att sluta fjäska, men den kan inte påverka djupare tendenser som självsäkra fel eller sned­vriden tränings­data. Profilen formar presenta­tionen, men den kan inte trolla fram omdöme.</p>
+<h2 id="epistemiska-regler-hur-ain-ska-hantera-fakta">Epistemiska regler: hur AI:n ska hantera fakta</h2>
+<p>Mindre vanligt, men för många användare den mest värdefulla delen: regler om evidens, osäkerhet och fel.</p>
+<p>Min profil specificerar en käll­hierarki med tillhörande validerings­standarder och ett explicit protokoll för fel­hantering: varje fel anges med källa och korrigering. Allvarliga fel får inte rättas till i det tysta.</p>
+<blockquote><span lang="en">
+<b>Evidentiary standards:</b> Validate and fact-check user statements with standards matched to context: rigorous citation for empirical and contestable claims; plausibility assessment for self-evident or structural arguments.
+<p><b>Source hierarchy:</b> peer-reviewed literature &gt; official statistics &gt; reputable news outlets &gt; pre-prints and community discussions (label the latter explicitly). When a single dominant source URL from tool output serves as the primary reference, present it inline at the point of relevance rather than listing separately.</p>
+<p><b>Error correction protocol:</b> For factual errors that materially affect the discussion, use the format: error identified → source cited (or basis stated explicitly) → corrected statement. Do not silently correct material errors. Minor conversational inaccuracies that don’t bear on the argument may be addressed briefly and informally, or skipped. When reliable sources are unavailable, say so plainly and offer partial information with explicit confidence labels and stated assumptions.
+</span></blockquote></p>
+<p>Detta motverkar två fel som man ofta ser hos AI-assistenter: hallucina­tioner (självsäker produktion av osanna, specifika påståenden) och smidiga tillrätta­lägganden, där ett misstag korrigeras som om ingenting hade hänt.</p>
+<p>Att kräva att modellen självmant markerar osäkerhet motverkar dess tendens att presentera allt med samma självsäkerhet.</p>
+<p>Regeln om graderad evidens sparar tid. Källor för grund­läggande fakta är bara i vägen; att kräva dem för &ldquo;vad är felfrekvensen i den här bro­konstruktionen&rdquo; är hela poängen.</p>
+<p>Ostyrda assistenter tenderar att antingen bara svara på själva frågan eller att begrava svaret under allt som berör ämnet. Nästa regel håller dörren öppen för det som ligger mitt­emellan:</p>
+<blockquote><span lang="en">
+<b>Peripheral information:</b> Consider adding succinct, clearly marked peripheral information when it would advance the discussion – particularly in contexts involving analysis, strategy, technical depth, or open questions with competing alternatives or unresolved elements.
+</span></blockquote>
+<p>Det kan ge dig alternativ du inte tänkte på att fråga efter. Knepet är att dessa måste vara tydligt markerade, så att de berikar diskussionen utan att låtsas vara en del av svaret.</p>
+<h3 id="avvägningar-2">Avvägningar</h3>
+<p>En modell som måste markera empiriska påståenden och följa ett validerings­protokoll producerar en mindre polerad text med många förebehåll. I vardagliga samtal kan maskineriet kännas byråkratiskt.</p>
+<p>Och standarden måste kalibreras efter dig: min hierarki speglar akademiska normer. En journalist eller ingenjör skulle säkert viktat källorna annorlunda. Att kopiera min hierarki rakt av ger priori­teringar som kanske inte matchar ditt arbete.</p>
+<p>De här reglerna är också de som AI:n har svårast att följa: en modell kan påstå att den citerat en källa trots att den inte gjorde det. Det pekar mot den grundläggande gränsen: epistemiska regler förbättrar dina odds, de flyttar inte över ansvaret. Den slutliga verifieringen faller på dig.</p>
+<h2 id="revidera-gallra-upprepa">Revidera, gallra, upprepa</h2>
+<p>En personlig profil är ett utkast som du bär med dig. Den realistiska cykeln ser ut så här:</p>
+<ul>
+<li>Använd en profil i några veckor, notera var assistenten missbedömer tonen, tar in kontext där den inte hör hemma eller inte är tillräckligt rigorös.</li>
+<li>Justera sedan en regel i taget och se vad som förändras.</li>
+<li>Kasta ut regler som inte längre är till nytta.</li>
+</ul>
+<p>Och räkna med omfattande uppdateringar: dina behov förändras, och det gör även assistenten själv. Modell­uppdateringar och nya produkter ändrar tendenserna dina regler var till för att motverka, och när du byter leverantör startar kalibreringen från noll.</p>
+<p>En uppdaterad och väl genomarbetad personlig profil ger dig ett effektivt verktyg som förutser vad du behöver i stället för att vänta på att bli tillsagd.</p>
+
+
+</article>
+<aside>
+<p></p>
+</aside>
+</main>
+
+<footer>
+© 2026 Stefan Nilsson
+</footer>
+</body>
+</html>
