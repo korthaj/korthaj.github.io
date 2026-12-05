@@ -161,10 +161,6 @@
   </url>
   
   <url>
-    <loc>https://yourbasic.org/categories/</loc>
-  </url>
-  
-  <url>
     <loc>https://yourbasic.org/golang/channels-explained/</loc>
   </url>
   
@@ -718,10 +714,6 @@
   
   <url>
     <loc>https://yourbasic.org/golang/table-driven-unit-test/</loc>
-  </url>
-  
-  <url>
-    <loc>https://yourbasic.org/tags/</loc>
   </url>
   
   <url>
