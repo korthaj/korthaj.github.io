@@ -439,7 +439,7 @@
       <link>https://yourbasic.org/golang/gotcha/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://yourbasic.org/golang/gotcha/</guid>
-      <description>&lt;!-- CC0: https://www.maxpixel.net/Man-Humor-Portable-Anger-Angry-Computer-Emotional-2822206 --&gt;&#xA;&lt;div style=&#34;margin-top:1em;&#34;&gt;&lt;img src=&#34;https://yourbasic.org/golang/angry-man-with-computer.png&#34;&gt;&lt;/div&gt;&#xA;&lt;p&gt;This collection of Go gotchas and pitfalls will help you find and fix similar problems in your own code.&lt;/p&gt;&#xA;&lt;p&gt;Some of the puzzles are pretty easy. To solve all 27, you have to be a ninja.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yourbasic.org/golang/gotcha-assignment-entry-nil-map/&#34; class=&#34;button&#34;&gt;Let’s start&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;toc&#34;&gt;Go Gotchas&lt;/h2&gt;</description>
+      <description>&lt;div style=&#34;margin-top:1em;&#34;&gt;&lt;img width=&#34;300px&#34; alt=&#34;The blue cat Daisy is hammering on the keyboard.&#34; src=&#34;https://yourbasic.org/res/daisy-coding.png&#34;&gt;&lt;/div&gt;&#xA;&lt;p&gt;This collection of Go gotchas and pitfalls will help you find and fix similar problems in your own code.&lt;/p&gt;&#xA;&lt;p&gt;Some of the puzzles are pretty easy. To solve all 27, you have to be a ninja.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yourbasic.org/golang/gotcha-assignment-entry-nil-map/&#34; class=&#34;button&#34;&gt;Let’s start&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;toc&#34;&gt;Go Gotchas&lt;/h2&gt;</description>
     </item>
     <item>
       <title>Dynamic programming [step-by-step example]</title>
