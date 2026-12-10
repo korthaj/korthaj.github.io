@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Generics (alternatives and workarounds) · YourBasic Go</title>
+  <title>Generics alternatives · YourBasic Go</title>
   <meta name="description" content="Interfaces, multiple functions, type assertions, reflection and code generation are techniques that can be use in place of parametric polymorphism in Go.">
   <link rel="canonical" href="https://yourbasic.org/golang/generics/">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5E5J2YRRBE"></script>
@@ -24,6 +24,46 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/res/android-chrome-512x512.png">
   
 
+  <script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://yourbasic.org/golang/generics/"
+  },
+  "headline": "Generics alternatives",
+  "image": [
+    "https://yourbasic.org/"
+   ],
+  "datePublished": "2018-06-29T00:00:00&#43;0000",
+  "dateModified": "2026-12-10T00:00:00&#43;0000",
+  "author": {
+    "@type": "Person",
+    "name": "Stefan Nilsson"
+  },
+   "publisher": {
+    "@type": "Organization",
+    "name": "yourbasic.org",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://yourbasic.org/res/favicon-96x96.png"
+    }
+  },
+  "description": "Interfaces, multiple functions, type assertions, reflection and code generation are techniques that can be use in place of parametric polymorphism in Go."
+}
+</script>
+
+<meta property="og:locale" content="en">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Generics alternatives">
+<meta property="og:description" content="Interfaces, multiple functions, type assertions, reflection and code generation are techniques that can be use in place of parametric polymorphism in Go.">
+<meta property="og:url" content="https://yourbasic.org/golang/generics/">
+<meta property="og:image" content="https://yourbasic.org/">
+<meta name="twitter:card" content="summary_large_image">
+
+
+
 </head>
 
 <body>
@@ -42,7 +82,7 @@
 <main>
 <article>
 <div style="margin-top: 30px;"></div>
-<h1>Generics (alternatives and workarounds)</h1>
+<h1>Generics alternatives</h1>
 
 <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
   <img src="/res/android-chrome-192x192.png" style="height: 32px; width: 32px;">
@@ -52,8 +92,8 @@
 <div><img style="float:right; margin:20px 0 20px 20px" src="/golang/bland-face.png"></div>
 <p>Go has some built-in generic data types, such as slices and maps,
 and some generic functions, such as <code>append</code> and <code>copy</code>.
-However, there is no mechanism for writing your own.</p>
-<p>Here are some techniques that can be used in place of parametric polymorphism in Go.</p>
+The Go 1.18 release added more complete <a href="https://go.dev/doc/tutorial/generics">support for generics</a>.</p>
+<p>Here are some Go alternatives to generics that you may want to consider.</p>
 <h2 id="find-a-well-fitting-interface">Find a well-fitting interface</h2>
 <p>Describe the generic behaviour of your data with an <a href="/golang/interfaces-explained/">interface</a>.</p>
 <p>The <a href="https://golang.org/pkg/io/#Reader"><code>io.Reader</code></a> interface,
@@ -69,25 +109,13 @@ consider offering a separate function for each type.</p>
 <p>As an example, the two packages <a href="https://golang.org/pkg/strings/"><code>strings</code></a> and
 <a href="https://golang.org/pkg/bytes/"><code>bytes</code></a> come with pretty much the same set of functions.</p>
 <p>If this leads to an unmanageable amount of copy and paste,
-consider using a code generation tool.</p>
+consider using a <a href="https://blog.golang.org/generate">code generation tool</a>.</p>
 <h2 id="use-the-empty-interface">Use the empty interface</h2>
 <p>If little is known about the data, consider using the empty interface <code>interface{}</code>
-in combination with type assertions, and possibly also reflection.
+in combination with type assertions, and possibly also <a href="https://blog.golang.org/laws-of-reflection">reflection</a>.
 Libraries such as <a href="https://golang.org/pkg/fmt/"><code>fmt</code></a> and
 <a href="https://golang.org/pkg/encoding/json/"><code>encoding/json</code></a>
 couldn&rsquo;t have been written in any other way.</p>
-<h2 id="write-an-experience-report">Write an experience report</h2>
-<p>If none of these solutions are effective, consider submitting
-an experience report:</p>
-<blockquote>
-<p>This page collects experience reports about problems with Go that might
-inform our design of solutions to those problems. These reports should
-focus on the problems: they should not focus on and need not propose solutions.</p>
-<p>We hope to use these experience reports to understand where people
-are having trouble writing Go, to help us prioritize future changes
-to the Go ecosystem.</p>
-<p><a class="quote-source" href="https://github.com/golang/go/wiki/ExperienceReports">The Go Wiki: Experience Reports</a></p>
-</blockquote>
 
 
 </article>
@@ -103,6 +131,12 @@ to the Go ecosystem.</p>
   
 
   <div class="reference">
+    <a href="https://go.dev/doc/tutorial/generics">Tutorial: Getting started with generics</a>
+    <div class="source">The Go Programming Language</div>
+    <div class="author"></div>
+  </div>
+
+  <div class="reference">
     <a href="/golang/interfaces-explained/">Type, value and equality of interfaces</a>
     <div class="desc">An interface type consists of a set of method signatures. A variable of interface type can hold any value that implements these methods.</div>
     <div class="source">yourbasic.org</div>
@@ -115,32 +149,20 @@ to the Go ecosystem.</p>
   </div>
 
   <div class="reference">
-    <a href="https://blog.golang.org/generate">Generating code</a>
-    <div class="source">The Go Blog</div>
-    <div class="author"></div>
-  </div>
-
-  <div class="reference">
-    <a href="https://blog.gopheracademy.com/advent-2015/reducing-boilerplate-with-go-generate/">Reducing boilerplate with go generate</a>
-    <div class="source">Gopher Academy Blog</div>
-    <div class="author"></div>
-  </div>
-
-  <div class="reference">
     <a href="/golang/type-assertion-switch/">Type assertions and type switches</a>
     <div class="desc">To convert an interface to a string, struct or map you should use a type assertion, which provides access to an interface’s concrete value.</div>
     <div class="source">yourbasic.org</div>
   </div>
 
   <div class="reference">
-    <a href="https://blog.golang.org/laws-of-reflection">The Laws of Reflection</a>
+    <a href="https://blog.golang.org/generate">Generating code</a>
     <div class="source">The Go Blog</div>
     <div class="author"></div>
   </div>
 
   <div class="reference">
-    <a href="https://github.com/golang/go/wiki/ExperienceReports#generics">Experience Reports: Generics</a>
-    <div class="source">The Go Wiki</div>
+    <a href="https://blog.golang.org/laws-of-reflection">The Laws of Reflection</a>
+    <div class="source">The Go Blog</div>
     <div class="author"></div>
   </div>
 
