@@ -379,13 +379,6 @@
       <description>&lt;!-- CC0: https://pixabay.com/en/sign-direction-now-afterwards-1865303/ --&gt;&#xA;&lt;img src=&#34;https://yourbasic.org/golang/now-later-sign.jpg&#34;&gt;&#xA;&lt;ul class=&#34;toc&#34;&gt;&#xA;  &lt;li&gt;&lt;a href=&#34;#defer-statement-basics&#34;&gt;Defer statement basics&lt;/a&gt;&#xA;    &lt;ul style=&#34;list-style: none; font-weight: normal; margin-top: 0.2em;&#34;&gt;&#xA;      &lt;li&gt;&lt;a href=&#34;#order-of-execution&#34;&gt;Order of execution&lt;/a&gt;&lt;/li&gt;&#xA;      &lt;li&gt;&lt;a href=&#34;#use-func-to-return-a-value&#34;&gt;Use func to return a value&lt;/a&gt;&lt;/li&gt;&#xA;    &lt;/ul&gt;&#xA;  &lt;/li&gt;&#xA;  &lt;li&gt;&lt;a href=&#34;#common-applications&#34;&gt;Common applications&lt;/a&gt;&#xA;    &lt;ul style=&#34;list-style: none; font-weight: normal; margin-top: 0.2em;&#34;&gt;&#xA;      &lt;li&gt;&lt;a href=&#34;#close-a-file&#34;&gt;Close a file&lt;/a&gt;&lt;/li&gt;&#xA;  &lt;li&gt;&lt;a href=&#34;#error-handling-catch-a-panic&#34;&gt;Error handling: catch a panic&lt;/a&gt;&lt;/li&gt;&#xA;    &lt;/ul&gt;&#xA;  &lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;defer-statement-basics&#34;&gt;Defer statement basics&lt;/h2&gt;&#xA;&lt;p&gt;A &lt;code&gt;defer&lt;/code&gt; statement postpones the execution of a function&#xA;until the surrounding function returns, either normally or through a panic.&lt;/p&gt;&#xA;&lt;pre&gt;&lt;code&gt;func main() {&#xA;&#x9;&lt;b&gt;defer&lt;/b&gt; fmt.Println(&#34;World&#34;)&#xA;&#x9;fmt.Println(&#34;Hello&#34;)&#xA;}&lt;/code&gt;&lt;/pre&gt;&#xA;&lt;pre&gt;Hello&#xA;World&lt;/pre&gt;&#xA;&lt;p&gt;Deferred calls are executed even when the function panics:&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Do you make these Go coding mistakes?</title>
-      <link>https://yourbasic.org/golang/gotcha/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://yourbasic.org/golang/gotcha/</guid>
-      <description>&lt;div style=&#34;margin-top:1em;&#34;&gt;&lt;img width=&#34;300px&#34; alt=&#34;The blue cat Daisy is hammering on the keyboard.&#34; src=&#34;https://yourbasic.org/res/daisy-coding.png&#34;&gt;&lt;/div&gt;&#xA;&lt;p&gt;This collection of Go gotchas and pitfalls will help you find and fix similar problems in your own code.&lt;/p&gt;&#xA;&lt;p&gt;Some of the puzzles are pretty easy. To solve all 27, you have to be a ninja.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yourbasic.org/golang/gotcha-assignment-entry-nil-map/&#34; class=&#34;button&#34;&gt;Let’s start&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;toc&#34;&gt;Go Gotchas&lt;/h2&gt;</description>
-    </item>
-    <item>
       <title>Efficient string concatenation [full guide]</title>
       <link>https://yourbasic.org/golang/build-append-concatenate-strings-efficiently/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1091,6 +1084,13 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://yourbasic.org/golang/empty-interface/</guid>
       <description>&lt;p&gt;See &lt;a href=&#34;https://yourbasic.org/golang/convert-int-to-string/&#34;&gt;Interfaces in a nutshell&lt;/a&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Go coding quiz</title>
+      <link>https://yourbasic.org/golang/gotcha/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://yourbasic.org/golang/gotcha/</guid>
+      <description>&lt;div style=&#34;margin-top:1em;&#34;&gt;&lt;img width=&#34;300px&#34; alt=&#34;The blue cat Daisy is hammering on the keyboard.&#34; src=&#34;https://yourbasic.org/res/daisy-coding.png&#34;&gt;&lt;/div&gt;&#xA;&lt;p&gt;This collection of Go gotchas and pitfalls will help you find and fix similar problems in your own code.&lt;/p&gt;&#xA;&lt;p&gt;Some of the puzzles are pretty easy. To solve all 27, you have to be a ninja.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://yourbasic.org/golang/gotcha-assignment-entry-nil-map/&#34; class=&#34;button&#34;&gt;Let’s start&lt;/a&gt;&lt;/p&gt;&#xA;&lt;h2 id=&#34;toc&#34;&gt;Questions&lt;/h2&gt;</description>
     </item>
     <item>
       <title>Time is not a number</title>
