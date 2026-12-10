@@ -37,7 +37,7 @@
     "https://yourbasic.org/golang/unicorn.png"
    ],
   "datePublished": "2019-04-24T00:00:00&#43;0000",
-  "dateModified": "2022-11-12T00:00:00&#43;0000",
+  "dateModified": "2026-12-10T00:00:00&#43;0000",
   "author": {
     "@type": "Person",
     "name": "Stefan Nilsson"
@@ -91,6 +91,7 @@
 <p class="lead">Go makes it easier (than Java or Python) to write correct, clear and efficient code.</p>
 <!-- CC0: https://pixabay.com/vectors/happiness-speed-horse-mare-animal-2156794/ -->
 <div><img style="border:1px solid gray" src="/golang/unicorn.png" alt="Unicorn racing towards the Rainbow"></div>
+<div style="font-size: small; font-weight: bold; color: #999;"><a href="/about/">STEFAN NILSSON</a> · APR 24, 2019 ·&nbsp;UPDATED&nbsp;10&nbsp;DEC,&nbsp;2026</div>
 <ul class="toc">
   <li><a href="#minimalism">Minimalism</a>
     <ul style="list-style: none; font-weight: normal; margin-top: 0.2em;">
@@ -178,20 +179,8 @@ because it affects compilation speed or clarity of design,
 or because it would make the fundamental system model too difficult.</p>
 </blockquote>
 <p>New features are considered only if there is a pressing need
-demon­strated by <a href="https://github.com/golang/go/wiki/ExperienceReports">experience reports</a>
+demon­strated by <a href="https://go.dev/wiki/ExperienceReports">experience reports</a>
 from real-world projects.</p>
-<p>There are a few likely major additions in the pipeline:</p>
-<ul>
-<li>Package management through <a href="https://blog.golang.org/modules2019">modules</a> were
-<a href="https://golang.org/doc/go1.11#modules">preliminary introduced in Go 1.11</a>.</li>
-<li>There is a <a href="https://go.googlesource.com/proposal/+/master/design/go2draft-contracts.md">generics draft design</a>,
-which may be implemented in Go 2.
-For now, have a look at <a href="/golang/generics/">Generics (alternatives and workarounds)</a>.</li>
-<li>Similarly, there is an <a href="https://github.com/golang/proposal/blob/master/design/go2draft-error-handling.md">error handling draft design</a>
-that extends the current minimalist <a href="/golang/errors-explained/">error handling</a>.</li>
-</ul>
-<p>Currently, some <a href="https://blog.golang.org/go2-here-we-come">minor additions</a> are considered
-to help create and test a <a href="https://blog.golang.org/toward-go2">community-driven process</a> for developing Go.</p>
 <p>However, features such as <a href="/golang/overload-overwrite-optional-parameter/">optional parameters, default parameter values and method overloading</a>
 probably won&rsquo;t be part of a future <a href="https://blog.golang.org/go2-here-we-come">Go 2</a>.</p>
 <h3 id="java-comparison">Java comparison</h3>
@@ -201,15 +190,6 @@ Here are but three examples.</p>
 <p>Java <a href="https://en.wikipedia.org/wiki/Inner_class">inner classes</a> suddenly appeared in 1997;
 it took more than a year to update the specification, and it became almost twice as big as a result.
 That&rsquo;s a high price to pay for a non-essential feature.</p>
-<p><a href="https://en.wikipedia.org/wiki/Generics_in_Java">Generics in Java</a>,
-implemented by <a href="https://en.wikipedia.org/wiki/Type_erasure">type erasure</a>,
-make some code cleaner and allow for additional runtime checks,
-but quickly become complex when you move beyond basic examples:
-<a href="http://www.tothenew.com/blog/why-is-generic-array-creation-not-allowed-in-java/">generic arrays</a> aren&rsquo;t supported
-and <a href="https://docs.oracle.com/javase/tutorial/extra/generics/wildcards.html">type wildcards</a>
-with upper and lower bounds are quite complicated.
-The string &ldquo;generic&rdquo; appears 280 times in the specification.
-It&rsquo;s not clear to me if this feature is worth its cost.</p>
 <p>A Java <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html">enum</a>, introduced in 2004,
 is a special type of class that represents a group of constants.
 It&rsquo;s certainly nice to have, but offers little that couldn&rsquo;t be done with ordinary classes.
@@ -282,13 +262,7 @@ There is also a <a href="https://golang.org/PATENTS">patent grant</a> by Google
 <a href="https://sebastianraschka.com/Articles/2014_python_2_3_key_diff.html">differ­ences between Python 2.7.x and Python 3.x</a>.
 There are <a href="https://wiki.python.org/moin/Python2orPython3">strong reasons</a> for choosing Python 3,
 but if you depend on libraries that are only available for an older version, you may not be able.</p>
-<h3 id="java-comparison-2">Java comparison</h3>
-<!-- CC0: https://www.publicdomainpictures.net/en/view-image.php?image=150817&picture=lightning-and-dark-clouds -->
-<div><img src="/golang/dark-clouds-lightning.jpg" alt="Lightning And Dark Clouds"></div>
-<p>Java has a very good history of backward compatibility and the <a href="https://www.oracle.com/technetwork/java/javase/8-compatibility-guide-2156366.html">Compatibility Guide for JDK 8</a> is extensive.
-Also, Java has been freely available to developers for a long time.</p>
-<p>Unfortunately, there are some dark clouds on the horizon with the <a href="https://en.wikipedia.org/wiki/Oracle_America,_Inc._v._Google,_Inc.">Oracle America, Inc. v. Google, Inc.</a> legal case about the nature of computer code and copyright law,
-and Oracle&rsquo;s new <a href="https://www.infoworld.com/article/3284164/oracle-now-requires-a-subscription-to-use-java-se.html">Java licensing model</a>.</p>
+<p>As of January 2020, Python 2 reached end-of-life status, but it still <a href="https://fosspost.org/python-statistics/">very much alive</a>.</p>
 <h2 id="performance">Performance</h2>
 <!-- CC BY-SA 2.0: https://www.flickr.com/photos/72334647@N03/43995621500 -->
 <div><img src="/golang/motorbike-racer.jpg" alt="Lightning And Dark Clouds"></div>
@@ -314,11 +288,11 @@ Compared to interpreted Python code, the improvement can be huge.</p>
 <p>Go is <strong>garbage collected</strong>, protecting against memory leaks.
 The collection has <strong><a href="https://blog.golang.org/ismmkeynote">very low latency</a></strong>.
 In fact, you may never notice that the GC thread is there.</p>
-<p>The <strong>standard libraries</strong> are typically of high quality, with optimized code using efficient algorithms.
+<p>The <strong>standard libraries</strong> are generally of high quality, with optimized code using efficient algorithms.
 As an example, <a href="/golang/regexp-cheat-sheet/">regular expressions</a> are very efficient in Go
 with running time linear in the size of the input.
 Unfortunately, this is <a href="https://swtch.com/~rsc/regexp/regexp1.html">not true for Java and Python</a>.</p>
-<p><strong>Build speeds</strong>, in absolute terms, are currently fairly good.
+<p><strong>Build speeds</strong>, in absolute terms, are currently very good.
 More importantly, Go is <strong>designed</strong> to make compilation and dependency analysis easy,
 making it possible to create programming tools that <strong>scales well</strong> with growing projects.</p>
 
@@ -345,18 +319,6 @@ making it possible to create programming tools that <strong>scales well</strong>
     <a href="https://talks.golang.org/2012/splash.article">Go at Google: Language Design in the Service of Software Engineering</a>
     <div class="source"></div>
     <div class="author">Rob Pike</div>
-  </div>
-
-  <div class="reference">
-    <a href="https://hackernoon.com/go-is-on-a-trajectory-to-become-the-next-enterprise-programming-language-3b75d70544e">Go is on a Trajectory to Become the Next Enterprise Programming Language</a>
-    <div class="source"></div>
-    <div class="author">Kevin Goslar</div>
-  </div>
-
-  <div class="reference">
-    <a href="https://blog.golang.org/survey2018-results">Go 2018 Survey Results</a>
-    <div class="source"></div>
-    <div class="author">The Go Blog</div>
   </div>
 
   <div class="reference">
