@@ -43,7 +43,7 @@ header{
 header nav{
   max-width:960px;
   margin:0 auto;
-  padding:4px 15px 0px 15px;
+  padding:2px 15px 0px 15px;
 }
 footer{
   padding:15px;
@@ -272,7 +272,7 @@ pre{
   overflow-x:auto;
   margin:1.5em 0;
   padding:1em 1.5em;
-  border:1px solid #c4c5c0;
+  border:1px solid #ccc;
   border-radius:4px;
 }
 code{
