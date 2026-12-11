@@ -133,15 +133,17 @@ header nav ul li a img:hover{
   transition:transform 120ms ease-out;
 }
 .here {
-  text-decoration:underline;
+  text-decoration:none;
   color:#333;
+  padding-bottom:0px;
+  border-bottom:4px solid #00acd7;
 }
 header nav ul li a, header nav ul li a:visited{
   color:#333;
 }
 header nav ul li a:hover{
-  text-decoration:underline;
-  color:#333;
+  text-decoration:none;
+  color:#999;
 }
 footer{
   color:#666;
