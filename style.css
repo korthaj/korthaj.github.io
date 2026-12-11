@@ -38,7 +38,7 @@ header{
   z-index:10;            /* keeps it above floating article/aside content */
   background-color:white;
   border-bottom:1px solid #ccc;
-  font-size:90%;
+  font-size:100%;
 }
 header nav{
   max-width:960px;
