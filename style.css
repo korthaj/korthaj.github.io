@@ -134,14 +134,14 @@ header nav ul li a img:hover{
 }
 .here {
   text-decoration:underline;
-  color:#666;
+  color:#333;
 }
 header nav ul li a, header nav ul li a:visited{
-  color:#666;
+  color:#333;
 }
 header nav ul li a:hover{
   text-decoration:underline;
-  color:#666;
+  color:#333;
 }
 footer{
   color:#666;
