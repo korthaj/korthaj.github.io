@@ -43,7 +43,7 @@ header{
 header nav{
   max-width:960px;
   margin:0 auto;
-  padding:2px 15px 0px 15px;
+  padding:0 15px;
 }
 footer{
   padding:15px;
@@ -119,18 +119,18 @@ header nav ul{
   font-weight:normal;
 }
 header nav ul li{
-  padding:2px 0;
+  padding:4px 0;
 }
 header nav ul li:last-child{
   margin-left:auto;   /* pushes About to the right edge */
 }
 header nav ul li img{
   position:relative;
-  top:2px;
+  top:3px;
 }
 header nav ul li a img:hover{
   transform:scale(1.2);
-  transition:transform 120ms ease-out;
+  transition:transform 150ms ease-out;
 }
 .here {
   text-decoration:none;
