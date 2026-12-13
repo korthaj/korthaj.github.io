@@ -100,11 +100,11 @@
 
   <ul class="none">
   <li>
-  <a href="/golang/gotcha-assignment-entry-nil-map/"><b>Assignment to entry in nil map</b></a>
+  <a href="/golang/gotcha-assignment-entry-nil-map/"><b>Assignment to entry in nil map</b></a>
   <div style="padding: 0.5em 0 1em 0">You have to initialize a map using the make function (or a map literal) before you can add any elements.</div>
 </li>
 <li>
-  <a href="/golang/gotcha-nil-pointer-dereference/"><b>Invalid memory address or nil pointer dereference</b></a>
+  <a href="/golang/gotcha-nil-pointer-dereference/"><b>Invalid memory address or nil pointer dereference</b></a>
   <div style="padding: 0.5em 0 1em 0">An uninitialized pointer is nil, and you can’t follow the nil pointer. If x is nil, an attempt to evaluate *x will cause a run-time panic.</div>
 </li>
 <li>
@@ -128,7 +128,7 @@
   <div style="padding: 0.5em 0 1em 0">Go strings are read-only byte slices (with a few extra properties). To update string data, consider using a rune slice instead.</div>
 </li>
 <li>
-  <a href="/golang/gotcha-concatenate-rune-string/"><b>How does characters add up?</b></a>
+  <a href="/golang/gotcha-concatenate-rune-string/"><b>How do characters add up?</b></a>
   <div style="padding: 0.5em 0 1em 0">Characters (rune literals) are integer values used to identify Unicode code points. You can turn a code point into a string with a conversion.</div>
 </li>
 <li>
@@ -140,7 +140,7 @@
   <div style="padding: 0.5em 0 1em 0">Copy copies the minimum number of elements in the destination and source slices. To make a full copy, you must allocate a big enough destination slice.</div>
 </li>
 <li>
-  <a href="/golang/gotcha-append/"><b>Why doesn’t append work every time? [scary bug]</b></a>
+  <a href="/golang/gotcha-append/"><b>Why doesn’t append work every time? [scary bug]</b></a>
   <div style="padding: 0.5em 0 1em 0">If there is enough capacity, append reuses the underlying array.</div>
 </li>
 <li>
@@ -172,7 +172,7 @@
   <div style="padding: 0.5em 0 1em 0">The remainder operator can give negative answers if the dividend is negative.</div>
 </li>
 <li>
-  <a href="/golang/gotcha-multiply-duration-integer/"><b>Time is not a number</b></a>
+  <a href="/golang/gotcha-multiply-duration-integer/"><b>Time is not a number</b></a>
   <div style="padding: 0.5em 0 1em 0">There is no mixing of numeric types in Go.</div>
 </li>
 <li>
