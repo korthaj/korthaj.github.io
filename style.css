@@ -1,6 +1,11 @@
-/* From git.io/normalize */
 html{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;scroll-padding-top:64px;}
-body{margin:0}
+body{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+/* From git.io/normalize */
 article,aside,details,figcaption,figure,footer,header,main,menu,nav,section,summary{display:block}
 audio,canvas,progress,video{display:inline-block}progress{vertical-align:baseline}
 audio:not([controls]){display:none;height:0}[hidden],template{display:none}
@@ -95,9 +100,11 @@ legend{color:inherit;display:table;max-width:100%;padding:0;white-space:normal}t
   box-sizing:border-box;
 }
 main{
+  flex:1;
   overflow:auto;
   width:960px;
   margin:0 auto;
+  margin-bottom:4em;
 }
 header{
   position:sticky;
@@ -113,9 +120,14 @@ header nav{
   padding:0 15px;
 }
 footer{
-  padding:15px;
-  max-width:480px;
-  margin:0 auto;
+  margin-top:0em;
+  padding:1.2em 15px;
+  text-align:center;
+  color:#666;
+  background-color:#dbd9d6;
+}
+footer a, footer a:visited{
+  color:inherit;
 }
 article{
   float:right;
