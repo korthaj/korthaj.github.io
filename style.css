@@ -122,6 +122,7 @@ header nav{
 footer{
   margin-top:0em;
   padding:1.2em 15px;
+  font-size:90%;
   text-align:center;
   color:#666;
   background-color:#dbd9d6;
@@ -223,13 +224,6 @@ header nav ul li a, header nav ul li a:visited{
 header nav ul li a:hover{
   text-decoration:none;
   color:#999;
-}
-footer{
-  color:#666;
-  font-size:smaller;
-}
-footer a, footer a:visited{
-  color:inherit;
 }
 aside{
   font-size:smaller;
@@ -482,7 +476,7 @@ details.answer{
   padding:0;
 }
 .article-series li.current{
-  font-weight:bold;    
+  font-weight:bold;
 }
 .reference{
   margin:1em 0;
