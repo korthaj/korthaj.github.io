@@ -932,7 +932,7 @@
       <description>&lt;p&gt;See &lt;a href=&#34;https://yourbasic.org/golang/variadic-function/&#34;&gt;Variadic functions (&amp;hellip;T)&lt;/a&gt;.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Pick the right one: int vs. int64</title>
+      <title>Pick the right one: int vs. int64</title>
       <link>https://yourbasic.org/golang/int-vs-int64/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://yourbasic.org/golang/int-vs-int64/</guid>
