@@ -281,7 +281,7 @@ h2{
 h3{
   margin-top:1.5em;
   line-height:1.2em;
-  font-size:130%;
+  font-size:135%;
   font-weight:normal;
   font-style:italic;
 }
@@ -469,6 +469,7 @@ details.answer{
   margin-left:1em;
   padding:0.1em 0.5em;
   font-weight:normal;
+  font-style:normal;
   font-size:small;
 }
 .article-series{
