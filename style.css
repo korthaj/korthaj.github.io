@@ -431,9 +431,6 @@ summary.answer:hover{
 a.button:visited{
   color:white;
 }
-summary.answer:focus{
-  outline-style:none;
-}
 details.answer{
   margin:1em 0;
 }  
@@ -447,9 +444,9 @@ details.answer{
   line-height:1.3em;
 }
 .tag{
-  color:darkgray;
+  color:#666;
   background-color:white;
-  border:1px solid lightgray;
+  border:1px solid #999;
   border-radius:4px;
   padding:0.1em 0.5em;
   font-family:monospace;
