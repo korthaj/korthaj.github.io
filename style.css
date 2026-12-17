@@ -223,7 +223,7 @@ header nav ul li a, header nav ul li a:visited{
 }
 header nav ul li a:hover{
   text-decoration:none;
-  color:#999;
+  color:#333;
 }
 aside{
   font-size:smaller;
