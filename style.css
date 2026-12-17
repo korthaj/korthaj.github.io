@@ -192,14 +192,14 @@ html{
 header nav ul{
   display:flex;
   align-items:center;
-  gap:1em;
+  gap:1.3em;
   padding:0;
   margin:0;
   list-style:none;
   font-weight:normal;
 }
 header nav ul li{
-  padding:4px 0;
+  padding:4px 0 2px 0;
 }
 header nav ul li:last-child{
   margin-left:auto;   /* pushes About to the right edge */
