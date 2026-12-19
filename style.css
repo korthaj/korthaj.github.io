@@ -410,11 +410,11 @@ table.column th, table.column td{
 .button, summary.answer{
   display:inline-block;
   cursor:pointer;
-  padding:0.2em 1.2em;
+  padding:0.25em 1.2em 0.2em 1.2em;
   color:white;
   background-color:#00acd7;
   border:1px solid #00acd7;
-  border-radius:3px;
+  border-radius:16px;
 }
 .button:hover{
   color:white;
