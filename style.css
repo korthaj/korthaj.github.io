@@ -199,7 +199,7 @@ header nav ul{
   font-weight:normal;
 }
 header nav ul li{
-  padding:4px 0 2px 0;
+  padding:5px 0 3px 0;
 }
 header nav ul li:last-child{
   margin-left:auto;   /* pushes About to the right edge */
