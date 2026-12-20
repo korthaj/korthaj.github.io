@@ -26,7 +26,6 @@ legend{color:inherit;display:table;max-width:100%;padding:0;white-space:normal}t
 [type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}
 [type=search]{-webkit-appearance:textfield;outline-offset:-2px}
 [type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration{-webkit-appearance:none}
-::-webkit-input-placeholder{color:inherit;opacity:0.54}
 ::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}
 
 /* roboto-300 - latin_latin-ext */
@@ -247,7 +246,7 @@ aside h2:first-child{
     line-height:1.2em;
   }
   aside h2{
-    font-weight:lighter;
+    font-weight:300;
     font-size:180%;
   }
   aside h2:first-child{
@@ -258,28 +257,27 @@ img{
   max-width:100%;
 }
 a img{
--webkit-transition:all 0.5s ease;
 transition:all 0.5s ease;
 }
 a img:hover{
--webkit-transform:scale(0.95);
 transform:scale(0.95);
 }
 h1{
   font-size:215%;
-  font-weight:lighter;
+  font-weight:300;
   line-height:1.15em;
   margin-bottom:0;
 }
 .tagline{
-  font-family:monospace;
+  font-family:Roboto Mono;
+  font-size:smaller;
   color:#777;
 }
 h2{
   margin:1.2em 0 0.5em 0;
   font-size:170%;
   line-height:1.2em;
-  font-weight:lighter;
+  font-weight:300;
 }
 h3{
   margin-top:1.5em;
@@ -342,8 +340,6 @@ li p:first-child{
   margin-top:0;
 }
 pre{
-  -moz-tab-size:4; /* Firefox 4+ */
-  -o-tab-size:4; /* Opera 11.5 & 12.1 only */
   tab-size:4; /* Chrome 21+, Safari 6.1+, Opera 15+ */
   font-size:90%;
   display:block;
@@ -438,7 +434,7 @@ details.answer{
   margin:1em 0;
 }  
 .comment{
-  color:#999;
+  color:#888;
 }
 .lead{
   font-weight:normal;
@@ -452,7 +448,7 @@ details.answer{
   border:1px solid #999;
   border-radius:4px;
   padding:0.1em 0.5em;
-  font-family:monospace;
+  font-family:Roboto Mono;
   font-size:small;
 }
 .quote-source{
