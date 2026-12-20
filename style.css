@@ -442,6 +442,23 @@ details.answer{
   font-size:120%;
   line-height:1.3em;
 }
+.byline{
+  font-size: small;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  color:#999;
+}
+.lang-switch::before {
+  content: "\1F310";
+  vertical-align: 0.2em;
+  font-size: small;
+  margin-right: 0.3em;
+}
+.lang-switch{
+  font-weight:bold;
+  margin-top:0.5em
+}
 .tag{
   color:#666;
   background-color:white;
