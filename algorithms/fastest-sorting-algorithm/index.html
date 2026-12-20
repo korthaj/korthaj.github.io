@@ -39,7 +39,7 @@
     "https://yourbasic.org/algorithms/sorted.jpg"
    ],
   "datePublished": "2018-01-26T00:00:00&#43;0000",
-  "dateModified": "2019-07-13T00:00:00&#43;0000",
+  "dateModified": "2026-12-20T00:00:00&#43;0000",
   "author": {
     "@type": "Person",
     "name": "Stefan Nilsson"
@@ -88,12 +88,16 @@
 <h1>O(n log log n) time integer sorting</h1>
 
 <div class="tagline">yourbasic.org/algorithms</div>
+<p class="lead">Which sorting algorithm is the fastest?
+Ask this question to any group of programmers and you’ll get an animated discussion.</p>
 <!-- CC BY-NC 2.0: http://www.flickr.com/photos/davidsingleton/2175975083/ -->
 <div style="margin-top:1em;"><img src="/algorithms/sorted.jpg" alt="Programmer in a sea of balls"></div>
-<div class="byline"><a href="/about/">Stefan Nilsson</a> · first published Apr,&nbsp;2000 · Dr.&nbsp;Dobb’s&nbsp;Journal</div>
 <ul class="toc">
-  <li><a href="#the-fastest-sorting-algorithm">The fastest sorting algorithm?</a></li>
   <li><a href="#the-problem">The problem</a></li>
+      <ul style="list-style: none; font-weight: normal; margin-top: 0.2em;">
+      <li><a href="#the-unit-cost-ram-model">The unit-cost RAM model</a></li>
+      <li><a href="#why-radix-sort-doesnt-beat-nlogn">Why radix sort doesn’t beat n log n</a></li>
+    </ul>
   <li><a href="#the-algorithm">The algorithm</a>
     <ul style="list-style: none; font-weight: normal; margin-top: 0.2em;">
       <li><a href="#reducing-number-size">Reducing number size</a></li>
@@ -101,171 +105,136 @@
     </ul>
   </li>
 </ul>
-<h2 id="the-fastest-sorting-algorithm">The fastest sorting algorithm?</h2>
-<p>
-Which sorting algorithm is the fastest?
-Ask this question to any group of programmers and you’ll get an animated discussion.
-Of course, there is no one answer.
-It depends not only on the algorithm, but also on the computer, data, and implementation.
-However, if you count the number of operations needed to sort integer numbers
+<p>Of course, there is no such thing as a single fastest sorting algorithm.
+Speed depends not only on the algorithm, but also on the computer, data, and implementation.</p>
+<p>However, if you count the number of operations needed to sort integer numbers
 on a standard von Neumann computer, there is a clear winner –
 the algorithm presented in the paper
-“Sorting In Linear Time?” by A.&nbsp;Andersson, T.&nbsp;Hagerup, S.&nbsp;Nilsson, and R.&nbsp;Raman
-(<i>Proceedings of the 27th Annual ACM Symposium on the Theory of Computing</i>, 1995).
-It sorts <i>n</i> integers in time proportional to <i>n</i>&nbsp;log&nbsp;log&nbsp;<i>n</i>.
-In this article, I’ll give you a complete description of this algorithm.
-</p>
-<p>
-Can it be done even faster? No one knows.
+“Sorting In Linear Time?” by A. Andersson, T. Hagerup, S. Nilsson, and R. Raman
+(<i>The 27th Annual ACM STOC</i>, 1995).
+It sorts <i>n</i> integers in time proportional to <i>n</i> log log <i>n</i>.
+In this article, I’ll give you a complete description of this algorithm.</p>
+<p>Can it be done even faster? No one knows.
 We only know that it can’t possibly be done using less than <i>n</i> operations:
 An algorithm using fewer operations than that can’t look at each of
-the <i>n</i> numbers and, therefore, might leave some of the numbers out of order.
-</p>
-<P>
-Even though the <i>n</i>&nbsp;log&nbsp;log&nbsp;<i>n</i>
+the <i>n</i> numbers and, therefore, might leave some of the numbers out of order.</p>
+<p>Even though the <i>n</i> log log <i>n</i>
 time-sorting algorithm came about as a theoretical game,
 its real-life performance is good. A C implementation like
 <a href="/algorithms/nloglogn.c">nloglogn.c</a>
 with no particular optimizations runs faster on a typical 32-bit machine
-than many standard textbook sorting algorithms. </p>
+than many standard textbook sorting algorithms. </p></p>
 <h2 id="the-problem">The problem</h2>
-<p>
-To achieve agreement when discussing the speed of a sorting algorithm,
+<p>To achieve agreement when discussing the speed of a sorting algorithm,
 it’s necessary to establish some common ground. How do we measure speed?
 There is a well-established model – the von Neumann computer, or unit-cost RAM model –
 widely used by computer scientists to evaluate algorithms without introducing
-all the complexities of real-world computers.
-This model doesn’t account for some important things,
+all the complexities of real-world computers.</p>
+<h3 id="the-unit-cost-ram-model">The unit-cost RAM model</h3>
+<p>The model doesn’t account for some important things,
 such as the performance gap between RAM and CPU,
-but typically gives good approximations of real-life performance.
-</p>
-<p>
-There is nothing strange about the unit-cost RAM model.
+but typically gives good approximations of real-life performance.</p>
+<p>There is nothing strange about the unit-cost RAM model.
 It’s probably similar to your mental image of a computer.
 The computer has a RAM divided into words of <i>w</i> bits –
-the “word length” of the machine.
-Each word has an address, and a word can be accessed in constant time given its address.
-The computer has a CPU capable of performing a small number of instructions,
+the “word length” of the machine.</p>
+<ul>
+<li>Each word has an address, and a word can be accessed in constant time given its address.</li>
+<li>The computer has a CPU capable of performing a small number of instructions,
 such as reading and writing words in RAM, and performing basic
-arithmetical and logical operations.
-Each of these operations can be performed in a constant number of machine cycles.
-</p>
-<p>
-If you don’t use the full power of the RAM model, but only consider
+arithmetical and logical operations.</li>
+<li>Each of these operations can be performed in a constant number of machine cycles.</li>
+</ul>
+<p>If you don’t use the full power of the RAM model, but only consider
 sorting algorithms that operate by comparing elements pairwise,
-it’s well known that at least <i>n</i>&nbsp;log&nbsp;<i>n</i> comparisons
+it’s well known that at least <i>n</i> log <i>n</i> comparisons
 are needed to sort <i>n</i> elements in the worst case.
-There are plenty of algorithms, such as mergesort and heapsort, that achieve this bound.
-</p>
-<p>
-Other sorting techniques may be faster.
+There are plenty of algorithms, such as mergesort and heapsort, that achieve this bound.</p>
+<h3 id="why-radix-sort-doesnt-beat-nlogn">Why radix sort doesn&rsquo;t beat n log n</h3>
+<p>Other sorting techniques may be faster.
 For example, using radix sorting, you can sort <i>n</i> word-sized integers
 by scanning the data a few bits at a time.
 Each scan can be done in linear time,
 and the number of scans depends on the word length <i>w</i>.
-Hence, the time for radix sorting is proportional to <i>nw</i>.
-Here, it’s easy to make a mistake.
-On most computers, <i>w</i> is a small number (typically 32 or&nbsp;64),
+Hence, the time for radix sorting is proportional to <i>nw</i>.</p>
+<p>Here, it’s easy to make a mistake.
+On most computers, <i>w</i> is a small number (typically 32 or 64),
 and you might be tempted to state that radix sorting is a linear time sorting algorithm.
-Not so. The algorithm will only work if <i>w</i>&nbsp;&ge;&nbsp;log&nbsp;<i>n</i>.
-If not, you wouldn’t even be able to store the numbers.
-Since each memory address is a word consisting of <i>w</i>&nbsp;bits,
+Not so. The algorithm will only work if <i>w</i> ≥ log <i>n</i>.
+If not, you wouldn’t even be able to store the numbers.</p>
+<p>Since each memory address is a word consisting of <i>w</i> bits,
 the address space won’t accommodate <i>n</i> numbers if
-<i>w</i>&nbsp;&lt;&nbsp;log&nbsp;<i>n</i>.
+<i>w</i> &lt; log <i>n</i>.
 Hence, in the unit-cost RAM model, radix sort also runs in time proportional to
-<i>n</i>&nbsp;log&nbsp;<i>n</i>.
-</p>
-<p>
-I’ll now describe an algorithm that does not depend on the word length.
-For any word length <i>w</i>, <i>w</i>&nbsp;&ge;&nbsp;log&nbsp;<i>n</i>,
+<i>n</i> log <i>n</i>.</p>
+<p>I’ll now describe an algorithm that does not depend on the word length.
+For any word length <i>w</i>, <i>w</i> ≥ log <i>n</i>,
 it sorts <i>n</i> word-sized integers in time proportional
-to&nbsp;<i>n</i>&nbsp;log&nbsp;log&nbsp;<i>n</i>.
-</p>
+to <i>n</i> log log <i>n</i>.</p>
 <h2 id="the-algorithm">The algorithm</h2>
-<p>
-With this algorithm, the sorting is performed in two phases.
+<p>With this algorithm, the sorting is performed in two phases.
 In the first phase, you reduce the size of the numbers using radix sorting techniques.
 The elements become smaller and the number of elements doesn’t increase.
-In fact, in linear time, it’s possible to cut the number of bits of each number in half.
-</p>
-<p>
-In the second phase, you perform a mergesort on the shortened numbers.
+In fact, in linear time, it’s possible to cut the number of bits of each number in half.</p>
+<p>In the second phase, you perform a mergesort on the shortened numbers.
 Because the numbers are now much shorter, several numbers will fit in a single machine word.
 With several numbers in one word, it’s possible to do several operations on these numbers
 in parallel using the shift and bitwise AND/OR/XOR operations found on most computers.
 In fact, using a scheme known as “packed merging,”
 you can merge two sorted sequences of <i>k</i> numbers,
-each of which fits in one word, in time proportional to log&nbsp;<i>k</i>.
+each of which fits in one word, in time proportional to log <i>k</i>.
 This is an improvement on the standard merging algorithm,
-which requires time proportional to&nbsp;<i>k</i>.
-</p>
-<p>
-Given these building blocks, we are almost done.
-In the first phase, you perform log&nbsp;log&nbsp;<i>n</i> reductions.
-This is done in <i>n</i>&nbsp;log&nbsp;log&nbsp;<i>n</i> time,
+which requires time proportional to <i>k</i>.</p>
+<p>Given these building blocks, we are almost done.
+In the first phase, you perform log log <i>n</i> reductions.
+This is done in <i>n</i> log log <i>n</i> time,
 because each reduction takes linear time.
-After halving the number of bits log&nbsp;log&nbsp;<i>n</i> times,
+After halving the number of bits log log <i>n</i> times,
 the numbers will be so small that you can fit
-<i>k</i>&nbsp;=&nbsp;log&nbsp;<i>n</i> numbers within one word.
-</p>
-<p>
-In the second phase, you use the packed merging as a subroutine in a standard mergesort.
+<i>k</i> = log <i>n</i> numbers within one word.</p>
+<p>In the second phase, you use the packed merging as a subroutine in a standard mergesort.
 You perform the merging bottom up.
-Start by sorting subsequences of length&nbsp;<i>k</i>.
+Start by sorting subsequences of length <i>k</i>.
 Each of the <i>n</i>/<i>k</i> subsequences is sorted in
-<i>k</i>&nbsp;log&nbsp;<i>k</i> time
+<i>k</i> log <i>k</i> time
 using a standard comparison-based algorithm, such as mergesort.
-Plugging in <i>k</i>&nbsp;=&nbsp;log&nbsp;<i>n</i>,
-you see that this adds up to <i>n</i>&nbsp;log&nbsp;log&nbsp;<i>n</i>.
-</p>
-<p>
-You now combine these sorted sequences pairwise using packed merging,
+Plugging in <i>k</i> = log <i>n</i>,
+you see that this adds up to <i>n</i> log log <i>n</i>.</p>
+<p>You now combine these sorted sequences pairwise using packed merging,
 and thereby create longer sorted sequences.
 Each sequence is packed in a single machine word.
 In this first round, you need to merge <i>n</i>/2<i>k</i> pairs,
-each merging is done in log&nbsp;<i>k</i>&nbsp;time using packed merging.
-This sums up to <i>n</i>/2<i>k</i>&nbsp;&times;&nbsp;log&nbsp;<i>k</i>.
-</p>
-<p>
-In the next round, you need to merge <i>n</i>/4<i>k</i>&nbsp;pairs,
+each merging is done in log <i>k</i> time using packed merging.
+This sums up to <i>n</i>/2<i>k</i> × log <i>k</i>.</p>
+<p>In the next round, you need to merge <i>n</i>/4<i>k</i> pairs,
 each consisting of two words. This is done in
-<i>n</i>/4<i>k</i>&nbsp;&times;&nbsp;2&nbsp;log&nbsp;<i>k</i>&nbsp;=
-<i>n</i>/2<i>k</i>&nbsp;&times;&nbsp;log&nbsp;<i>k</i> time,
+<i>n</i>/4<i>k</i> × 2 log <i>k</i> =
+<i>n</i>/2<i>k</i> × log <i>k</i> time,
 the same time bound as before.
-In fact, you’ll get the same result for each round.
-</p>
-<P>
-<p>
-Because the length of the sequences double in each round,
-the number of rounds is log&nbsp;<i>n</i>/<i>k</i>.
+In fact, you’ll get the same result for each round.</p>
+<p>Because the length of the sequences double in each round,
+the number of rounds is log <i>n</i>/<i>k</i>.
 Hence, the total time for this version of mergesort is
-log&nbsp;<i>n</i>/<i>k</i>&nbsp;&times;&nbsp;<i>n</i>/2<i>k</i>&nbsp;&times;&nbsp;log&nbsp;<i>k</i>.
-Plugging in <i>k</i>&nbsp;=&nbsp;log&nbsp;<i>n</i>,
+log <i>n</i>/<i>k</i> × <i>n</i>/2<i>k</i> × log <i>k</i>.
+Plugging in <i>k</i> = log <i>n</i>,
 you see that this expression is also no more than
-<i>n</i>&nbsp;log&nbsp;log&nbsp;<i>n</i>.
-</p>
-<p>
-At this point, the data is sorted and no more than
-<i>n</i>&nbsp;log&nbsp;log&nbsp;<i>n</i> time has elapsed,
+<i>n</i> log log <i>n</i>.</p>
+<p>At this point, the data is sorted and no more than
+<i>n</i> log log <i>n</i> time has elapsed,
 since both the reduction phase and the mergesorting phase
-run in time proportional to <i>n</i>&nbsp;log&nbsp;log&nbsp;<i>n</i>.
-</p>
+run in time proportional to <i>n</i> log log <i>n</i>.</p>
 <h3 id="reducing-number-size">Reducing number size</h3>
-<p>
-There are several alternative algorithms that can be used
+<p>There are several alternative algorithms that can be used
 for reducing a sorting problem to one with shorter numbers.
 Which to choose depends on whether you want to optimize the rate of reduction,
 the speed of the algorithm, or the amount of memory required.
 Here, I’ll show you a simple algorithm that reduces the number of bits
-by a factor of&nbsp;2. It runs in linear time, but uses plenty of memory.
-</p>
-<p>
-Assume that you want to sort <i>n</i> <i>b</i>-bit numbers.
+by a factor of 2. It runs in linear time, but uses plenty of memory.</p>
+<p>Assume that you want to sort <i>n</i> <i>b</i>-bit numbers.
 I’ll use a bucketing scheme with two bucket tables: High and Low.
 Each table entry can hold a linked list of numbers.
 I’ll explain the algorithm using a small example.
-In this figure, you see seven 6-bit numbers to be sorted.
-</p>
+In this figure, you see seven 6-bit numbers to be sorted.</p>
 <pre>
 Data: 100101, 011001, 100111, 001100, 011111, 110111, 001000
 
@@ -282,24 +251,18 @@ High                        Low
 
 Batch: 100, 011, 001, 110
 </pre>
-<p>
-The figure also shows the two bucket tables and a batch list
+<p>The figure also shows the two bucket tables and a batch list
 used to record which buckets are actually being used.
 This is necessary because you cannot afford to inspect every single bucket:
-The number of buckets may be much larger than the number of elements.
-</p>
-<P>
-The first step is to perform bucketing on the high-order bits;
+The number of buckets may be much larger than the number of elements.</p>
+<p>The first step is to perform bucketing on the high-order bits;
 in this example, the first 3 bits of each number.
 Every time a bucket is used for the first time,
-the number of this bucket is recorded in the batch list.
-</p>
-<p>
-The next figure shows the second step of the algorithm,
+the number of this bucket is recorded in the batch list.</p>
+<p>The next figure shows the second step of the algorithm,
 where you traverse each non-empty bucket in the High bucket table,
 moving elements into the Low bucket table.
-There are several important things to note.
-</p>
+There are several important things to note.</p>
 <pre>
 High                        Low
 ------------------------    --------------------
@@ -333,16 +296,12 @@ Batch: 100, 011, 001, 110, 111, 100
   and hence the number of entries in the batch, is at most&nbsp;<i>n</i>.
 </li>
 </ul>
-<p>
-The next step is to sort the batch.
+<p>The next step is to sort the batch.
 This is the reduced sorting problem – the batch contains at most
-<i>n</i>&nbsp;numbers and each number has <i>b</i>/2&nbsp;bits.
-</p>
-<p>
-Using the sorted batch, it’s straightforward to assemble the numbers in ascending order.
+<i>n</i> numbers and each number has <i>b</i>/2 bits.</p>
+<p>Using the sorted batch, it’s straightforward to assemble the numbers in ascending order.
 You start by moving numbers back from the Low bucket list to the High bucket list.
-This figure is the result.
-</p>
+This figure is the result.</p>
 <pre>
 High                       Low
 ------------------------   --------
@@ -357,35 +316,27 @@ High                       Low
 
 Batch:  001, 011, 100, 100, 110, 111
 </pre>
-<p>
-Once again, you use the batch to find the nonempty buckets.
+<p>Once again, you use the batch to find the nonempty buckets.
 But because the batch is now sorted, the Low buckets will be visited in order.
-Hence, each High bucket will end up containing a sorted list.
-</p>
-<p>
-Finally, you traverse the nonempty High buckets,
-once again using the sorted batch, to produce the final sorted list.
-</p>
-<p>
-You might have noticed a problem with this algorithm. 
+Hence, each High bucket will end up containing a sorted list.</p>
+<p>Finally, you traverse the nonempty High buckets,
+once again using the sorted batch, to produce the final sorted list.</p>
+<p>You might have noticed a problem with this algorithm.
 How do you know if a bucket is empty?
 The obvious solution is to initialize each bucket to a null pointer.
 But you can’t afford that: The number of buckets might be
 larger than <i>n</i> and the algorithm is supposed to run in linear time.
 The solution is a bit tricky; see
-<a href="/algorithms/avoid-initializing-memory/">How to Avoid Initializing Memory</a>.
+<a href="/algorithms/avoid-initializing-memory/">How to Avoid Initializing Memory</a>.</p>
 </p>
 <h3 id="fast-merging-of-short-numbers">Fast merging of short numbers</h3>
-<p>
-All that remains is to merge short sequences of short numbers fast.
+<p>All that remains is to merge short sequences of short numbers fast.
 The idea is to use a parallel algorithm that only requires very simple operations.
 If the algorithm is simple enough, it may be possible to simulate
 the parallelism using the inherent parallel nature of bitwise logical operations.
 For example, the bitwise OR operation performs <i>w</i> OR operations
-in parallel in just one machine cycle.
-</p>
-<p>
-Batcher’s bitonic merging fulfills the requirements.
+in parallel in just one machine cycle.</p>
+<p>Batcher’s bitonic merging fulfills the requirements.
 The algorithm is based on a property of so called “bitonic sequences.”
 A bitonic sequence is almost sorted:
 It is the concatenation of an ascending and a descending sequence,
@@ -395,7 +346,7 @@ since it is the concatenation of the ascending sequence 2, 3, 4
 and the descending sequence 3, 2, 1.
 The sequence 3, 4, 3, 2, 1, 2 is also bitonic,
 because it can be obtained by rotating the previous bitonic sequence.
-Bitonic sequences have a special property described in this lemma:
+Bitonic sequences have a special property described in this lemma:</p>
 </p>
 <blockquote class="math">
 <b>Lemma:</b>
@@ -411,9 +362,7 @@ max(<i>x</i><sub>k</sub>, <i>x</i><sub>2k</sub>)</p>
 <p>are also bitonic. Furthermore, each element of <i>L</i>
 is smaller than or equal to each element of <i>R</i>.</p>
 </blockquote>
-<p>
-In other words:
-</p>
+<p>In other words:</p>
 <ol>
 <li>
 Start with any bitonic sequence with an even number of elements, cut it in half,
@@ -428,10 +377,8 @@ Then the sequences <i>L</i> and <i>R</i> will both be bitonic and
 each element of <i>L</i> will be smaller than or equal to each element of <i>R</i>.
 </li>
 </ol>
-<p>
-Using this lemma, you can efficiently merge sorted sequences.
-For instance, by reversing one sequence in this figure
-</p>
+<p>Using this lemma, you can efficiently merge sorted sequences.
+For instance, by reversing one sequence in this figure</p>
 <pre>
 X = 0, 2, 3, 5
 Y = 2, 3, 6, 7
@@ -443,8 +390,7 @@ S = 5, 3, 2, 0, 2, 3, 6, 7
 L = min(5, 2), min(3, 3), min(2, 6), min(0, 7) = 2, 3, 2, 0
 R = max(5, 2), max(3, 3), max(2, 6), max(0, 7) = 5, 3, 6, 7
 </pre>
-<p>
-and appending the other, you get a bitonic sequence.
+<p>and appending the other, you get a bitonic sequence.
 In the first phase of the merging,
 you use the lemma to produce two subsequences <i>L</i> and <i>R</i>,
 where each element of <i>L</i> is no larger than each element of <i>R</i>.
@@ -453,12 +399,9 @@ concatenate the two sequences. This can be done using the lemma once again.
 Remember that both <i>L</i> and <i>R</i> are bitonic, so in the second phase,
 you can apply the bitonic lemma to each of them.
 The process is repeated recursively until
-the subsequences consist of just one element.
-</p>
-<p>
-Packing all of the numbers in one machine word,
-it’s possible to perform each phase of this merging algorithm in constant time.
-</p>
+the subsequences consist of just one element.</p>
+<p>Packing all of the numbers in one machine word,
+it’s possible to perform each phase of this merging algorithm in constant time.</p>
 <pre>
 A = 0101 0011 0010 0000 0000 0000 0000 0000  // 5 3 2 0 0 0 0 0
 B = 0010 0011 0110 0111 0000 0000 0000 0000  // 2 3 6 7 0 0 0 0
@@ -478,26 +421,19 @@ Z =    (B AND N)                             // 0 3 6 7 0 0 0 0
     OR ((A AND N)>>16)                       // 0 0 0 0 0 3 2 0
     OR ((B - (B AND N))>>16)                 // 0 0 0 0 2 0 0 0
 </pre>
-<p>
-In this example, the numbers consist of 3&nbsp;bits.
+<p>example, the numbers consist of 3 bits.
 You’ll also need a special test bit for each number,
 so you can fit eight numbers into one 32-bit word.
-The special bitmask&nbsp;<i>N</i>, which indicates which elements are smaller,
+The special bitmask <i>N</i>, which indicates which elements are smaller,
 is computed using subtraction and the basic bitwise AND/OR operations.
 The second phase of the merging can be performed in a similar fashion.
 In fact, both subproblems can be solved in parallel using the same technique.
-(The full details can be found in&nbsp;<a href="/algorithms/nloglogn.c">nloglogn.c</a>.)
-</p>
-<P>
-Each phase of this merging algorithm is implemented using
+(The full details can be found in <a href="/algorithms/nloglogn.c">nloglogn.c</a>.)</p>
+<p>Each phase of this merging algorithm is implemented using
 just a constant number of basic operations
-so the total time to merge <i>k</i>&nbsp;numbers,
+so the total time to merge <i>k</i> numbers,
 small enough to fit within one word,
-is proportional to&nbsp;log&nbsp;<i>k</i>.
-</p>
-<p style="color:#777">
-Stefan Nilsson, “The Fastest Sorting Algorithm?”, <em>Dr. Dobb’s Journal</em>, vol.&nbsp;25, no.&nbsp;4, <span style="white-space:nowrap;">pp. 38–45</span>, Apr.&nbsp;2000.
-</p>
+is proportional to log <i>k</i>.</p>
 <h2 id="further-reading">Further reading</h2>
 <div><a href="/golang/quicksort-optimizations/"><img src="/golang/divide-conquer.jpg" width="200px" title="Optimized quicksort algorithm explained"></a></div>
 <p style="margin-top:0;">See <a href="/golang/quicksort-optimizations/">Quicksort optimizations explained</a>

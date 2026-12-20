@@ -413,7 +413,7 @@ table.column th, table.column td{
   color:white;
   background-color:#00acd7;
   border:1px solid #00acd7;
-  border-radius:18px;
+  border-radius:999px;
 }
 .button:hover{
   color:white;
