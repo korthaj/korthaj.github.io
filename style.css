@@ -199,6 +199,7 @@ header nav ul{
   font-weight:normal;
 }
 header nav ul li{
+  flex: 0 0 auto;
   padding:5px 0 3px 0;
 }
 header nav ul li:last-child{
