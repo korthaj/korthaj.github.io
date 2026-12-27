@@ -456,6 +456,7 @@ details.answer{
   margin-right: 0.3em;
 }
 .lang-switch{
+  white-space:nowrap;
   font-weight:bold;
   margin-top:0.5em
 }
