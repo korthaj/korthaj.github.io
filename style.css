@@ -551,7 +551,7 @@ ul.pagina li a:hover{
   pre { border-color: #2b3236; background: #1c2124; }
   pre code, table.white code { background: transparent; }
   code { background: #232a2e; }
-  .tag, .quicklink a { background: #232a2e; border-color: #3a4347; }
+  .tag, .quicklink a { background: #232a2e; border-color: #3a4347; color: #9aa4a8; }
   table.column th, table.column td { border-left-color: #16191b; border-right-color: #16191b; }
 
   /* the white-ground illustrations */
