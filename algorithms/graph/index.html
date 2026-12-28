@@ -89,7 +89,7 @@
 
 <div class="tagline">yourbasic.org/algorithms</div>
 <!-- CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Social_Network_Analysis_Visualization.png -->
-<div style="margin-top:1em;"><img src="/algorithms/social-graph.png"></div>
+<div style="margin-top:1em;"><img class="plate" src="/algorithms/social-graph.png"></div>
 <div style="margin-top:1em;">
 <div style="float: left; min-width: 35%; margin-right: 2em;">
 <ul class="toc" style="font-weight: bold; margin:0;">
@@ -139,7 +139,7 @@ or just <i>E</i> if there is no ambiguity.</p>
 <p>The graph in this picture has the vertex set V = {1, 2, 3, 4, 5, 6}.
 The edge set E = {{1, 2}, {1, 5}, {2, 3}, {2, 5}, {3, 4}, {4, 5}, {4, 6}}.</p>
 <!-- Wikimedia Commons, http://en.wikipedia.org/wiki/File:6n-graf.svg -->
-<img alt="6n-graf" src="/algorithms/6n-graph.png">
+<img class="plate" style="border:10px solid white;" alt="6n-graf" src="/algorithms/6n-graph.png">
 <p>A <b>self-loop</b> is an edge whose endpoints is a single vertex.
 <b>Multiple edges</b> are two or more edges that join the same two vertices.</p>
 <p>A graph is called <b>simple</b> if it has no self-loops and no multiple edges,
@@ -168,7 +168,7 @@ of edges on a path from <i>u</i> to <i>v</i>.</p>
 in which every pair of vertices are connected by a path.
 Here is a graph with three connected components.</p>
 <!-- Wikimedia Commons, http://en.wikipedia.org/wiki/File:Pseudoforest.svg -->
-<img src="/algorithms/forest.png">
+<img class="plate" style="border:10px solid white;" src="/algorithms/forest.png">
 <h3 id="trees">Trees</h3>
 <p>A <b>tree</b> is a connected simple acyclic graph.
 A vertex with degree 1 in a tree is called a <b>leaf</b>.</p>
@@ -179,7 +179,7 @@ consists of a vertex set <i>V</i> and an edge set of <b>ordered pairs</b>
 <p>Here is a simple acyclic digraph (often called a <b>DAG</b>,
 &ldquo;directed acyclic graph&rdquo;) with seven vertices and eight edges.</p>
 <!-- Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Directed_acyclic_graph.svg -->
-<img src="/algorithms/dag.png">
+<img class="plate" style="border:10px solid white;" src="/algorithms/dag.png">
 <h2 id="data-structures">Data structures</h2>
 <h3 id="adjacency-matrix">Adjacency matrix</h3>
 <p>An adjacency matrix is a |<i>V</i>|x|<i>V</i>|-matrix of integers,
@@ -191,8 +191,8 @@ indicates the number of edges from <i>i</i> to <i>j</i>.</li>
 </ul>
 <p>Here is an undirected graph and its symmetric adjacency matrix.</p>
 <!-- Wikimedia Commons, http://en.wikipedia.org/wiki/File:6n-graph2.svg -->
-<img  style="float:left; margin-right:20px;" src="/algorithms/graph2.png">
-<p><img style="margin:30px 0 20px 10px;"
+<img class="plate" style="float:left; margin-right:20px;" src="/algorithms/graph2.png">
+<p><img class="plate" style="margin:30px 0 0 10px; border:10px solid white;"
 alt="graph2-matrix" src="/algorithms/graph2-matrix.png"></p>
 <p>The adjacency matrix representation is best suited for <b>dense graphs</b>,
 graphs in which the number of edges is close to the maximal.</p>
@@ -258,7 +258,7 @@ one time when the algorithm visits the neighbors of <i>u</i>,
 and one time when it visits the neighbors of <i>v</i>.</p>
 <p>Hence, the time complexity is Θ(|V| + |E'|).</p>
 <h3 id="dijkstras-algorithm">Dijkstra’s algorithm</h3>
-<div><img src="/res/cat-is-lost.png" alt="The blue cat Daisy is trying to find her way on a map." width="256" height="256"></div>
+<div><img class="plate" src="/res/cat-is-lost.png" alt="The blue cat Daisy is trying to find her way on a map." width="256" height="256"></div>
 <p>Dijkstra’s algorithm computes
 the shortest path from a vertex <code>s</code>, the source,
 to all other vertices. The graph must have non-negative edge costs.</p>
@@ -308,7 +308,7 @@ all of these operations can be performed in <i>O</i>(log |V|) time.</p>
 <aside>
 <h2>My new free book</h2>
 <div style="margin-top:1em;"><a href="/ai-guide/?utm_source=gosidebar&utm_medium=internal&utm_campaign=ai_book" title="The Thinker’s Guide to AI"><img width="200" alt="Book cover showing a man and a friendly robot in wingback chairs." src="/res/cover-english-thumb.jpeg"></a></div>
-<div style="margin-top:5px; color:#777;"><em>For those who keep asking you about&nbsp;AI.</em></div>
+<div class="desc" style="margin-top:5px;"><em>For those who keep asking you about&nbsp;AI.</em></div>
 <div style="margin-top:5px;"><a href="/ai-guide/?utm_source=gosidebar&utm_medium=internal&utm_campaign=ai_book" title="The Thinker’s Guide to AI"><b>Take a look inside</b></a></div>
 
   

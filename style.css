@@ -206,9 +206,12 @@ header nav ul li{
 header nav ul li:last-child{
   margin-left:auto;   /* pushes About to the right edge */
 }
-header nav ul li img{
+header nav ul li img {
   position:relative;
   top:3px;
+  background:#fff;
+  border-radius:22%;      /* matches the tab-badge rounding */
+  padding:2px;            /* breathable inset at 32px */
 }
 header nav ul li a img:hover{
   transform:scale(1.2);
@@ -522,4 +525,40 @@ ul.pagina li a, ul.pagina li a:visited{
 }
 ul.pagina li a:hover{
   text-decoration:underline;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }       /* scrollbars, form controls, no UA white flash */
+
+  html { color: #d7dde0; background: #16191b; }
+  header { background: #1c2124; border-bottom-color: #2b3236; }
+  footer { background: #1c2124; color: #8b9599; }
+
+  header nav ul li a, header nav ul li a:visited,
+  header nav ul li a:hover { color: #d7dde0; }
+  header nav ul li img { box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+
+  .here, h2 a, h2 a:visited, h2 a:hover { color: #d7dde0; }
+  a { color: #5ec8de; }
+  a:visited { color: #c99a9a; }
+  a:hover { color: #7fd6e8; }
+
+  .lead, .byline, .tagline, .source, .author, .desc { color: #9aa4a8; }
+  .comment { color: #7c868a; }
+
+  th, td { border-bottom-color: #2b3236; }
+  th { border-bottom-color: #3a4347; }
+  pre { border-color: #2b3236; background: #1c2124; }
+  pre code, table.white code { background: transparent; }
+  code { background: #232a2e; }
+  .tag, .quicklink a { background: #232a2e; border-color: #3a4347; }
+  table.column th, table.column td { border-left-color: #16191b; border-right-color: #16191b; }
+
+  /* the white-ground illustrations */
+  img.plate {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0,172,215,.55),
+                0 0 28px -6px rgba(0,172,215,.35);
+  }
 }

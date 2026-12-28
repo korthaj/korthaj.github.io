@@ -159,13 +159,13 @@ and the remaining positions are unused.</p>
 <p>Here’s a view of the memory when appending the elements 2, 7, 1, 3, 8, 4
 to an initially empty dynamic array with capacity 2.</p>
 <!-- CC0: https://en.wikipedia.org/wiki/File:Dynamic_array.svg -->
-<div><img src="/algorithms/dynamic-array.png" alt="Dynamic array example"></div>
+<div><img class="plate" style="border:10px solid white;" src="/algorithms/dynamic-array.png" alt="Dynamic array example"></div>
 <p>The time to append an element is linear in the worst case,
 since it involves allocating new memory and copying each element.</p>
 <p>However, if we expand the array by a constant proportion, e.g. by doubling its size,
 the total time to insert <i>n</i> elements will be <i>O</i>(<i>n</i>),
 and we say that each insertion takes <strong>constant amortized time</strong>.</p>
-<div><a href="/algorithms/amortized-time-complexity-analysis/"><img src="/algorithms/pink-coins-thumb.jpg" title="Amortized time complexity"></a></div>
+<div><a href="/algorithms/amortized-time-complexity-analysis/"><img class="plate" src="/algorithms/pink-coins-thumb.jpg" title="Amortized time complexity"></a></div>
 <p>See <a href="/algorithms/amortized-time-complexity-analysis/">Amortized time complexity</a>
 for more on how to analyze data structures that have expensive operations that happen only rarely.</p>
 <h2 id="expensive-list-operations">Expensive list operations</h2>
@@ -305,8 +305,6 @@ contains implementations of binary search,
 Python offers a similar <a href="https://docs.python.org/2/library/bisect.html">bisect</a> algorithm,
 and Go also has several <a href="/golang/find-search-contains-slice/">binary search methods</a>.</p>
 <h3 id="linked-lists">Linked lists</h3>
-<!-- CC0: https://en.wikipedia.org/wiki/File:Singly-linked-list.svg -->
-<div><img src="/algorithms/singly-linked-list.png" alt="Singly linked list example"></div>
 <p>If you need to repeatedly add or remove elements at the start or end of a list,
 you may want to consider a <strong><a href="https://en.wikipedia.org/wiki/Linked_list">linked list</a></strong>.</p>
 <ul>
@@ -321,7 +319,7 @@ implements a doubly linked list,
 Python offers a <a href="https://docs.python.org/2/library/collections.html#collections.deque">deque</a>,
 and Go also has a <a href="https://golang.org/pkg/container/list/">list</a> package.</p>
 <h3 id="binary-search-trees">Binary search trees</h3>
-<div><a href="/algorithms/binary-search-tree/"><img src="/algorithms/tree.png" title="Amortized time complexity"></a></div>
+<div><a href="/algorithms/binary-search-tree/"><img class="plate" src="/algorithms/tree.png" title="Amortized time complexity"></a></div>
 <p><a href="/algorithms/binary-search-tree/">Balanced binary search trees</a>
 store items in sorted order and offer effi­cient lookup, addi­tion and remo­val of items.</p>
 <ul>
@@ -338,7 +336,7 @@ while Python and Go don&rsquo;t support them out of the box.</p>
 <aside>
 <h2>My new free book</h2>
 <div style="margin-top:1em;"><a href="/ai-guide/?utm_source=gosidebar&utm_medium=internal&utm_campaign=ai_book" title="The Thinker’s Guide to AI"><img width="200" alt="Book cover showing a man and a friendly robot in wingback chairs." src="/res/cover-english-thumb.jpeg"></a></div>
-<div style="margin-top:5px; color:#777;"><em>For those who keep asking you about&nbsp;AI.</em></div>
+<div class="desc" style="margin-top:5px;"><em>For those who keep asking you about&nbsp;AI.</em></div>
 <div style="margin-top:5px;"><a href="/ai-guide/?utm_source=gosidebar&utm_medium=internal&utm_campaign=ai_book" title="The Thinker’s Guide to AI"><b>Take a look inside</b></a></div>
 
   

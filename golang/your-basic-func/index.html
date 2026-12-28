@@ -89,7 +89,7 @@
 
 <div class="tagline">yourbasic.org/golang</div>
 <p class="lead">A graph implementation based entirely on functions</p>
-<div><img src="/golang/petersen-complement.png"></div>
+<div><img class="plate" style="border:5px solid white;" src="/golang/petersen-complement.png"></div>
 <p><em>The Petersen graph and its complement</em></p>
 <!-- *picture from [Wikipedia][wikipetersen2].* -->
 <h2 id="introduction">Introduction</h2>
@@ -118,7 +118,7 @@ her answer would clearly be very different. Perhaps she would say:</p>
 <p>You get a Petersen graph if you draw a pentagon
 with a pentagram inside, with five spokes.</p>
 </blockquote>
-<p><img src="/golang/petersen.png" alt="Petersen graph"></p>
+<img class="plate" src="/golang/petersen.png">
 <!-- *Picture from [Wikipedia][wikipetersen].* -->
 <p>This <a href="https://godoc.org/github.com/yourbasic/graph/build#example-Virtual-Match-Petersen">example</a> from the <code>graph/build</code> documentation
 corresponds to the mathematical description.</p>
@@ -189,7 +189,7 @@ which the anonymous function returns true.</p>
 <p>As a simple example, here&rsquo;s how to implement <strong>cycle graphs</strong>.
 A cycle graph of order <em>n</em> contains the edges
 {0, 1}, {1, 2}, {2, 3},… ,{<em>n</em>-1, 0}.</p>
-<p><img src="/golang/cycle.png" alt="Cycle graph"></p>
+<img class="plate" style="border:10px solid white;" src="/golang/cycle.png">
 <p><em>Cycle graph of order 6</em> <!-- *picture from [Wikipedia][wikicycle].* --></p>
 <p>For a basic implementation of this class of graphs,
 we can write an <code>edge</code> function and use the generic implementation
@@ -236,7 +236,7 @@ g.visit = func(v int, a int,
 <p>Operators on virtual graphs are typically more complicated to implement,
 but they can be defined using the very same pattern.
 Here is an example showing how to implement the <strong>tensor product</strong> of two graphs.</p>
-<div><img src="/golang/tensor.png" alt="Tensor product"></div>
+<div><img class="plate" style="border:15px solid white;" src="/golang/tensor.png" alt="Tensor product"></div>
 <p><em>Tensor product</em> <!-- *picture from [Wikipedia][wikitensor].* --></p>
 <p>The tensor product of g1 and g2 is a graph whose vertices
 correspond to ordered pairs (v1, v2), where v1 and v2 are vertices
@@ -327,7 +327,7 @@ each vertex in the graph with its neighbors.</p>
 it can also be employed to import graphs
 that are represented by more traditional data structures.</p>
 <h2 id="further-reading">Further reading</h2>
-<div><a href="/algorithms/graph/"><img src="/algorithms/social-graph-thumb.png" title="Your basic graph"></a></div>
+<div><a href="/algorithms/graph/"><img class="plate" src="/algorithms/social-graph-thumb.png" title="Your basic graph"></a></div>
 <p style="margin-top:0; margin-bottom:2em;"><a href="/algorithms/graph/">Your basic graph: terminology, data structures, search algorithms</a></p>
 
 
@@ -335,7 +335,7 @@ that are represented by more traditional data structures.</p>
 <aside>
 <h2>My new free book</h2>
 <div style="margin-top:1em;"><a href="/ai-guide/?utm_source=gosidebar&utm_medium=internal&utm_campaign=ai_book" title="The Thinker’s Guide to AI"><img width="200" alt="Book cover showing a man and a friendly robot in wingback chairs." src="/res/cover-english-thumb.jpeg"></a></div>
-<div style="margin-top:5px; color:#777;"><em>For those who keep asking you about&nbsp;AI.</em></div>
+<div class="desc" style="margin-top:5px;"><em>For those who keep asking you about&nbsp;AI.</em></div>
 <div style="margin-top:5px;"><a href="/ai-guide/?utm_source=gosidebar&utm_medium=internal&utm_campaign=ai_book" title="The Thinker’s Guide to AI"><b>Take a look inside</b></a></div>
 
 
