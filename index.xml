@@ -607,7 +607,7 @@
       <link>https://yourbasic.org/golang/blueprint/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://yourbasic.org/golang/blueprint/</guid>
-      <description>&lt;!-- CC0: https://pixabay.com/en/communication-technology-blueprint-3104305/ --&gt;&#xA;&lt;div style=&#34;margin-top:1em;&#34;&gt;&lt;img src=&#34;https://yourbasic.org/golang/blueprint.jpg&#34;&gt;&lt;/div&gt;&#xA;&lt;p&gt;These code examples are intended to help you&#xA;quickly solve some common everyday tasks in Go.&#xA;There are also a few oddities that may be nice to have&#xA;when writing more exotic code.&lt;/p&gt;</description>
+      <description>&lt;!-- CC0: https://pixabay.com/en/communication-technology-blueprint-3104305/ --&gt;&#xA;&lt;div style=&#34;margin-top:1em;&#34;&gt;&lt;img src=&#34;https://yourbasic.org/golang/blueprint.jpg&#34;&gt;&lt;/div&gt;&#xA;&lt;div class=&#34;byline&#34;&gt;&lt;a href=&#34;https://yourbasic.org/about/&#34;&gt;Stefan Nilsson&lt;/a&gt; · Feb 26, 2018&lt;/div&gt;&#xA;&lt;p&gt;These code examples are intended to help you&#xA;quickly solve some common everyday tasks in Go.&#xA;There are also a few oddities that may be nice to have&#xA;when writing more exotic code.&lt;/p&gt;&#xA;&lt;h2&gt;Contents&lt;/h2&gt;</description>
     </item>
     <item>
       <title>Go operator precedence spells MACAO</title>
@@ -621,7 +621,7 @@
       <link>https://yourbasic.org/golang/nutshells/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://yourbasic.org/golang/nutshells/</guid>
-      <description>&lt;p class=&#34;lead&#34;&gt;Detailed descriptions of core Go concepts&lt;/p&gt;&#xA;&lt;!-- CC0: https://pixabay.com/photos/steps-staircase-climbing-1081909/ --&gt;&#xA;&lt;div style=&#34;margin-top:1em; margin-bottom:1em;&#34;&gt;&lt;img src=&#34;https://yourbasic.org/golang/step-by-step.jpg&#34;&gt;&lt;/div&gt;&#xA;&lt;h2 id=&#34;table-of-contents&#34;&gt;Table of contents&lt;/h2&gt;</description>
+      <description>&lt;p class=&#34;lead&#34;&gt;Detailed descriptions of core Go concepts&lt;/p&gt;&#xA;&lt;!-- CC0: https://pixabay.com/photos/steps-staircase-climbing-1081909/ --&gt;&#xA;&lt;div style=&#34;margin-top:1em;&#34;&gt;&lt;img src=&#34;https://yourbasic.org/golang/step-by-step.jpg&#34;&gt;&lt;/div&gt;&#xA;&lt;div class=&#34;byline&#34;&gt;&lt;a href=&#34;https://yourbasic.org/about/&#34;&gt;Stefan Nilsson&lt;/a&gt; · Mar 28, 2018 · Updated Apr 2, 2019&lt;/div&gt;&#xA;&lt;h2 id=&#34;table-of-contents&#34;&gt;Table of contents&lt;/h2&gt;</description>
     </item>
     <item>
       <title>Go string handling overview [cheat sheet]</title>
@@ -635,7 +635,7 @@
       <link>https://yourbasic.org/golang/tutorials/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://yourbasic.org/golang/tutorials/</guid>
-      <description>&lt;!-- CC0: https://pxhere.com/en/photo/617921 --&gt;&#xA;&lt;div style=&#34;margin-top:1em; margin-bottom:1em;&#34;&gt;&lt;img src=&#34;https://yourbasic.org/golang/learn-to-write.jpg&#34;&gt;&lt;/div&gt;</description>
+      <description>&lt;!-- CC0: https://pxhere.com/en/photo/617921 --&gt;&#xA;&lt;div style=&#34;margin-top:1em;&#34;&gt;&lt;img src=&#34;https://yourbasic.org/golang/learn-to-write.jpg&#34;&gt;&lt;/div&gt;&#xA;&lt;div class=&#34;byline&#34;&gt;&lt;a href=&#34;https://yourbasic.org/about/&#34;&gt;Stefan Nilsson&lt;/a&gt; · Apr 8, 2018 · Updated Apr 22, 2018&lt;/div&gt;&#xA;&lt;h2&gt;Contents&lt;/h2&gt;</description>
     </item>
     <item>
       <title>Go vs. Java: 15 main differences</title>
