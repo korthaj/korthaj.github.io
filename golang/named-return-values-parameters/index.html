@@ -103,18 +103,18 @@ they are used as return values.</p>
 <p>This version of <a href="https://golang.org/pkg/io/#ReadFull"><code>io.ReadFull</code></a>,
 taken from <a href="https://golang.org/doc/effective_go.html#named-results">Effective Go</a>,
 uses them to good effect.</p>
-<p><code><pre><span class="comment">// ReadFull reads exactly len(buf) bytes from r into buf. It returns</span>
+<pre><code><span class="comment">// ReadFull reads exactly len(buf) bytes from r into buf. It returns</span>
 <span class="comment">// the number of bytes copied and an error if fewer bytes were read.</span>
 func ReadFull(r Reader, buf []byte) (n int, err error) {
-for len(buf) &gt; 0 &amp;&amp; err == nil {
-var nr int
-nr, err = r.Read(buf)
-n += nr
-buf = buf[nr:]
+    for len(buf) > 0 && err == nil {
+        var nr int
+        nr, err = r.Read(buf)
+        n += nr
+        buf = buf[nr:]
+    }
+    return
 }
-return
-}
-</pre></code></p>
+</code></pre>
 <p>The code is both simpler and clearer, with named return values
 that are properly initialized and tied to a plain return.</p>
 
